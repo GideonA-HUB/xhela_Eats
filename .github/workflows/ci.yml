@@ -1,0 +1,43 @@
+name: CI
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main]
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: python manage.py check
+        env:
+          DJANGO_SETTINGS_MODULE: config.settings.development
+          USE_SQLITE: "true"
+      - run: pytest -q
+        env:
+          DJANGO_SETTINGS_MODULE: config.settings.development
+          USE_SQLITE: "true"
+
+  customer-web:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/customer-web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - run: npm ci || npm install
+      - run: npm run build
+        env:
+          VITE_API_URL: http://localhost:8000/api/v1

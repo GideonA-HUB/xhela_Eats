@@ -1,0 +1,93 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --dex-primary: #f5b800;
+  --dex-primary-dark: #d9a300;
+  --dex-orange: #e85d04;
+  --dex-rust: #9d0208;
+  --dex-cocoa: #3d2314;
+  --dex-cream: #fffdf5;
+}
+
+body {
+  @apply bg-cream text-cocoa font-sans antialiased;
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -20%, rgba(245, 184, 0, 0.18), transparent),
+    radial-gradient(ellipse 60% 40% at 100% 0%, rgba(232, 93, 4, 0.06), transparent);
+  min-height: 100dvh;
+}
+
+/* Brand snake refresh — golden wave stroke */
+@keyframes snake-dash {
+  0% {
+    stroke-dashoffset: 320;
+  }
+  50% {
+    stroke-dashoffset: 0;
+  }
+  100% {
+    stroke-dashoffset: -320;
+  }
+}
+
+@keyframes snake-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    filter: drop-shadow(0 0 8px rgba(245, 184, 0, 0.5));
+  }
+  50% {
+    opacity: 0.85;
+    filter: drop-shadow(0 0 16px rgba(245, 184, 0, 0.8));
+  }
+}
+
+.snake-loader-path {
+  fill: none;
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 80 240;
+  animation: snake-dash 1.8s ease-in-out infinite, snake-pulse 1.8s ease-in-out infinite;
+}
+
+@keyframes refresh-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.refresh-orbit {
+  animation: refresh-spin 3s linear infinite;
+}
+
+@layer components {
+  .btn-primary {
+    @apply relative overflow-hidden bg-primary text-cocoa font-bold px-6 py-3.5 rounded-2xl transition-all duration-300 shadow-glow hover:bg-primary-dark hover:scale-[1.02] active:scale-[0.98];
+  }
+
+  .btn-ghost {
+    @apply px-6 py-3.5 rounded-2xl border-2 border-cocoa/20 font-semibold hover:border-primary hover:bg-primary/10 transition-all;
+  }
+
+  .card {
+    @apply bg-white/90 backdrop-blur-sm rounded-3xl shadow-card border border-primary/15 overflow-hidden;
+  }
+
+  .glass-nav {
+    @apply bg-cream/80 backdrop-blur-xl border-b border-primary/20;
+  }
+
+  .input-field {
+    @apply w-full rounded-2xl border border-cocoa/15 bg-white px-4 py-3.5 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition;
+  }
+
+  .section-title {
+    @apply text-2xl md:text-3xl font-extrabold text-cocoa tracking-tight;
+  }
+}

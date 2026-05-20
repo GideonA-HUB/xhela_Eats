@@ -1,0 +1,39 @@
+/**
+ * DexiRush Brand Design Tokens
+ * Primary: Golden Yellow (dominant)
+ * Secondary: Burnt Orange, Deep Rust Red, Dark Cocoa Brown
+ */
+:root {
+  --color-primary: #f5b800;
+  --color-primary-dark: #d9a300;
+  --color-primary-light: #ffd54f;
+
+  --color-secondary-orange: #e85d04;
+  --color-secondary-rust: #9d0208;
+  --color-secondary-cocoa: #3d2314;
+
+  --color-bg: #fffdf5;
+  --color-bg-dark: #1a1208;
+  --color-surface: #ffffff;
+  --color-text: #3d2314;
+  --color-text-muted: #6b5a4a;
+  --color-border: #f0e6d0;
+
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
+
+  --shadow-card: 0 4px 24px rgba(61, 35, 20, 0.08);
+  --shadow-elevated: 0 12px 40px rgba(61, 35, 20, 0.12);
+}
+
+[data-theme="dark"] {
+  --color-bg: #1a1208;
+  --color-surface: #2a1f12;
+  --color-text: #fffdf5;
+  --color-text-muted: #c4b5a0;
+  --color-border: #3d3020;
+}
